@@ -1,0 +1,26 @@
+DUBEY & SUN — COMPLETE PRODUCT WEBSITE
+
+1. Extract this ZIP.
+2. Open the DUBEY-SUN-WEBSITE folder in VS Code.
+3. Install the Live Server extension if needed.
+4. Right-click index.html and choose Open with Live Server.
+
+All supplied DUBEY & SUN product pack images are included in assets and connected to the product catalogue.
+Cart, search, category filters, product preview and WhatsApp enquiry are demo features.
+
+IMPORTANT BEFORE PUBLIC LAUNCH:
+- Confirm actual selling prices, stock and pack sizes. Items marked Price on enquiry have no final price entered.
+- Replace sample contact email and WhatsApp number/link with official details.
+- Add verified FSSAI/license, manufacturer/packer, address, net quantity, MRP, batch, dates and legal declarations to final packaging/product pages as applicable.
+- Checkout/payment gateway is not connected yet.
+
+
+CONTACT DETAILS ADDED
+Phone: 9196121312
+WhatsApp: 9196121312
+Email: m.d.mpsd@gmail.com
+Address: Sadar, Kachawa Bajar, Mirzapur, Uttar Pradesh, India
+Please verify the phone/WhatsApp number before publishing; it was entered exactly as supplied.
+
+
+Code check: JavaScript syntax checked; local image references checked. Open index.html with VS Code Live Server.

@@ -1,0 +1,1 @@
+(()=>{const track=document.getElementById('spotlightTrack');if(!track)return;const original=[...track.children];original.forEach(card=>{const clone=card.cloneNode(true);clone.setAttribute('aria-hidden','true');track.appendChild(clone)});})();
