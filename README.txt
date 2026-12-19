@@ -1,4 +1,4 @@
-DUBEY & SUN — PREMIUM WEBSITE REFRESH
+DUBEY & SON — PREMIUM WEBSITE REFRESH
 
 HOW TO RUN
 1. Extract this ZIP to a folder.
@@ -22,7 +22,7 @@ IMPORTANT
 Prices are sample/demo values and must be confirmed by the business. Cart/account are front-end demo features only. There is no secure customer database, live inventory, real payment, shipping, or admin panel yet. The product viewer rotates/zooms the 2D product image; it is not a true 360-degree 3D model. True 3D needs real 3D files or photographs from multiple angles. Add official contact details and all applicable food/packaging declarations and licences before commercial launch.
 
 
-DUBEY & SUN PREMIUM SIGNATURE REFRESH
+DUBEY & SON PREMIUM SIGNATURE REFRESH
 - Homepage hero now leads with the supplied mustard oil, onion powder and garlic powder product visual.
 - Added three featured product cards directly below the hero.
 - Added onion powder and garlic powder to the shop collection.

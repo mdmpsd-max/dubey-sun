@@ -1,3 +1,3 @@
-DUBEY & SUN spice image update
+DUBEY & SON spice image update
 
 Added matching 200 g Red Chilli Powder and Turmeric Powder pack images to the product catalogue. Both appear under the Spices filter and use the existing product-card and image-viewer behavior. Prices remain Price on enquiry.

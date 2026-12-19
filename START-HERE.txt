@@ -1,11 +1,11 @@
-DUBEY & SUN — COMPLETE PRODUCT WEBSITE
+DUBEY & SON — COMPLETE PRODUCT WEBSITE
 
 1. Extract this ZIP.
 2. Open the DUBEY-SUN-WEBSITE folder in VS Code.
 3. Install the Live Server extension if needed.
 4. Right-click index.html and choose Open with Live Server.
 
-All supplied DUBEY & SUN product pack images are included in assets and connected to the product catalogue.
+All supplied DUBEY & SON product pack images are included in assets and connected to the product catalogue.
 Cart, search, category filters, product preview and WhatsApp enquiry are demo features.
 
 IMPORTANT BEFORE PUBLIC LAUNCH:

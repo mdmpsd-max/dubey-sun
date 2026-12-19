@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DUBEY AI MANAGER | Admin</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f4f1e8;
+  color: #123e30;
+}
+
+header {
+  background: #073f30;
+  color: white;
+  padding: 20px;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 23px;
+}
+
+header p {
+  margin: 7px 0 0;
+  color: #e2d19b;
+}
+
+main {
+  max-width: 1000px;
+  margin: 25px auto;
+  padding: 15px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 15px;
+}
+
+.card {
+  background: white;
+  border: 1px solid #e4dcc5;
+  border-radius: 12px;
+  padding: 20px;
+}
+
+.card h3 { margin-top: 0; }
+
+.status {
+  color: #13834d;
+  font-weight: bold;
+}
+
+button {
+  background: #07513b;
+  color: white;
+  border: 0;
+  border-radius: 7px;
+  padding: 11px 16px;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: .6;
+  cursor: wait;
+}
+
+textarea {
+  width: 100%;
+  min-height: 100px;
+  resize: vertical;
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 7px;
+  margin: 8px 0 14px;
+}
+
+#log {
+  background: #f7f7f7;
+  padding: 12px;
+  border-radius: 8px;
+  min-height: 65px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.note {
+  font-size: 13px;
+  color: #666;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>DUBEY AI MANAGER</h1>
+  <p>DUBEY & SON — Admin Control Center</p>
+</header>
+
+<main>
+
+  <div class="grid">
+
+    <div class="card">
+      <h3>AI Manager</h3>
+      <p class="status" id="aiStatus">Loading...</p>
+      <p class="note">Supabase connection status.</p>
+    </div>
+
+    <div class="card">
+      <h3>Website</h3>
+      <p class="status">Admin Dashboard Ready</p>
+      <p class="note">DUBEY & SON control center.</p>
+    </div>
+
+    <div class="card">
+      <h3>Permission Mode</h3>
+      <p class="status">Approval Required</p>
+      <p class="note">Sensitive actions require owner approval.</p>
+    </div>
+
+  </div>
+
+  <div class="card" style="margin-top:18px">
+    <h3>Manager Instructions</h3>
+
+    <label for="managerMessage">अपना निर्देश लिखें</label>
+
+    <textarea
+      id="managerMessage"
+      placeholder="उदाहरण: वेबसाइट की जाँच करो..."
+    ></textarea>
+
+    <button id="sendMessage" disabled>
+      Send to AI Manager
+    </button>
+
+    <p id="log">Supabase Client शुरू हो रहा है...</p>
+  </div>
+
+  <div class="card" style="margin-top:18px">
+    <h3>Security</h3>
+    <p>सर्वर पर संवेदनशील काम के लिए अनुमति आवश्यक है।</p>
+    <p class="note">
+      Secret Key कभी भी इस HTML पेज में न डालें।
+    </p>
+  </div>
+
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+"use strict";
+
+// Supabase project configuration
+const SUPABASE_URL =
+  "https://qcqxodkhhhdaekensxpj.supabase.co";
+
+const SUPABASE_PUBLISHABLE_KEY =
+  "sb_publishable_rTWwYIZyQz25tYTijASASA_6rUqX9X3";
+
+// Page elements
+const statusEl = document.getElementById("aiStatus");
+const logEl = document.getElementById("log");
+const sendButton = document.getElementById("sendMessage");
+const messageInput = document.getElementById("managerMessage");
+
+let supabaseClient = null;
+
+// Initialize Supabase
+function initializeSupabase() {
+  try {
+    if (!window.supabase) {
+      throw new Error(
+        "Supabase library load नहीं हुई। Internet या CDN जाँचें।"
+      );
+    }
+
+    if (!SUPABASE_URL || !SUPABASE_PUBLISHABLE_KEY) {
+      throw new Error("Supabase URL या Publishable Key खाली है।");
+    }
+
+    supabaseClient = window.supabase.createClient(
+      SUPABASE_URL,
+      SUPABASE_PUBLISHABLE_KEY
+    );
+
+    statusEl.textContent = "Client initialized";
+    logEl.textContent =
+      "Client तैयार है। अब Send दबाकर सर्वर जाँच सकते हैं।";
+
+    sendButton.disabled = false;
+
+  } catch (error) {
+    statusEl.textContent = "Initialization error";
+    logEl.textContent = error.message;
+    sendButton.disabled = true;
+  }
+}
+
+// Send instruction to Edge Function
+sendButton.addEventListener("click", async () => {
+  const message = messageInput.value.trim();
+
+  if (!message) {
+    logEl.textContent = "पहले अपना निर्देश लिखें।";
+    return;
+  }
+
+  if (!supabaseClient) {
+    logEl.textContent = "Supabase Client तैयार नहीं है।";
+    return;
+  }
+
+  sendButton.disabled = true;
+  statusEl.textContent = "Connecting...";
+  logEl.textContent = "निर्देश सर्वर पर भेजा जा रहा है...";
+
+  try {
+    const { data, error } =
+      await supabaseClient.functions.invoke(
+        "dubey-ai-manager",
+        {
+          body: {
+            action: "check_status",
+            details: message
+          }
+        }
+      );
+
+    if (error) {
+      throw error;
+    }
+
+    statusEl.textContent = "Connected";
+
+    logEl.textContent =
+      "DUBEY AI MANAGER RESPONSE:\n\n" +
+      JSON.stringify(data, null, 2);
+
+    messageInput.value = "";
+
+  } catch (error) {
+    statusEl.textContent = "Connection error";
+
+    logEl.textContent =
+      "कनेक्शन में समस्या आई:\n\n" +
+      (error.message || String(error));
+
+    console.error("DUBEY AI MANAGER ERROR:", error);
+
+  } finally {
+    sendButton.disabled = false;
+  }
+});
+
+// Start
+initializeSupabase();
+</script>
+
+</body>
+</html>

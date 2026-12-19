@@ -7,7 +7,7 @@
  let items=[],index=0,angle=0,scale=1,dragging=false,startX=0,startAngle=0;
  function collect(){items=[...document.querySelectorAll('#productGrid .product')].map(card=>({src:card.querySelector('.product-photo')?.getAttribute('src'),name:card.querySelector('h3')?.textContent||'Product',size:card.querySelector('.hindi')?.textContent||''})).filter(x=>x.src);}
  function paint(){img.style.transform=`rotateY(${angle}deg) scale(${scale})`;}
- function show(i){if(!items.length)collect();if(!items.length)return;index=(i+items.length)%items.length;const p=items[index];img.src=p.src;img.alt=`DUBEY & SUN ${p.name} packaging`;name.textContent=p.name;size.textContent=p.size;angle=0;scale=1;paint();}
+ function show(i){if(!items.length)collect();if(!items.length)return;index=(i+items.length)%items.length;const p=items[index];img.src=p.src;img.alt=`DUBEY & SON ${p.name} packaging`;name.textContent=p.name;size.textContent=p.size;angle=0;scale=1;paint();}
  document.addEventListener('click',e=>{const photo=e.target.closest('#productGrid .product-photo');if(!photo)return;collect();const card=photo.closest('.product');index=Math.max(0,items.findIndex(x=>x.src===photo.getAttribute('src')&&x.name===card.querySelector('h3')?.textContent));show(index);modal.classList.add('open');modal.setAttribute('aria-hidden','false');});
  document.getElementById('viewerClose')?.addEventListener('click',()=>{modal.classList.remove('open');modal.setAttribute('aria-hidden','true');});
  document.getElementById('viewerPrev')?.addEventListener('click',()=>show(index-1));
